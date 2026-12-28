@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zorv Dashboard</title>
+  <meta name="description" content="Free control panel for the Zorv Discord bot: settings, logging, backups, lockdown, auto mod, anti-nuke, welcome, reaction roles, tickets, embeds, autoresponder, starboard and more. 100% free.">
+  <meta name="theme-color" content="#0b0708">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Login screen -->
+  <main id="login" class="login">
+    <div class="login-card">
+      <div class="brand-mark">Z</div>
+      <h1 class="brand-title">ZORV</h1>
+      <p class="brand-sub">Security, moderation and engagement for Discord. Every feature free for everyone.</p>
+      <a id="login-btn" class="btn btn-gold btn-lg" href="#">Sign in with Discord</a>
+      <p class="muted small">No password. Discord login only. No premium tier, no locked features, no payments.</p>
+      <div class="connect-box">
+        <label for="api-input-login">Bot API address</label>
+        <div class="row">
+          <input id="api-input-login" type="url" placeholder="https://your-bot-host:4590" autocomplete="off">
+          <button id="api-save-login" class="btn btn-outline" type="button">Connect</button>
+        </div>
+        <p id="health-login" class="muted small">Not checked yet.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- App shell -->
+  <div id="app" class="app hidden">
+    <div id="overlay" class="overlay"></div>
+    <aside id="sidebar" class="sidebar" aria-label="Dashboard menu">
+      <div class="side-brand">
+        <span class="brand-mark small">Z</span>
+        <div>
+          <div class="side-title">ZORV</div>
+          <div class="side-sub" id="side-guild">Dashboard</div>
+        </div>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <div class="side-foot">
+        <span class="pill gold">100% free</span>
+        <button id="switch-guild" class="btn btn-outline btn-sm" type="button">Servers</button>
+        <button id="logout-btn" class="btn btn-outline btn-sm" type="button">Sign out</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <button id="menu-btn" class="icon-btn" type="button" aria-label="Open menu">☰</button>
+        <div class="topbar-title" id="page-title">Overview</div>
+        <div class="topbar-right">
+          <span id="api-status" class="status-dot" title="Bot API status"></span>
+          <span id="user-chip" class="user-chip"></span>
+        </div>
+      </header>
+      <section id="view" class="view" aria-live="polite"></section>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="commands-data.js"></script>
+  <script src="core.js"></script>
+  <script src="pages-ui.js"></script>
+  <script src="pages-a.js"></script>
+  <script src="pages-b.js"></script>
+  <script src="pages-c.js"></script>
+  <script src="pages-d.js"></script>
+  <script src="pages-e.js"></script>
+</body>
+</html>
